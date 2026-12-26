@@ -1,5 +1,7 @@
 import { MouseEvent, useCallback, useState } from "react";
 import SignUp from "../_services/SignUp";
+import { Error } from "@/shared/types/response";
+import { redirect } from "next/navigation";
 
 export default function useSignUp({
   username,
@@ -9,22 +11,27 @@ export default function useSignUp({
   password: string;
 }) {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<Error | null | undefined>(null);
 
   const signup = useCallback(
     async (e: MouseEvent<HTMLButtonElement>) => {
       e.preventDefault();
 
+      setError(null);
       setLoading(true);
       const res = await SignUp(username, password);
 
       if (!res.success) {
-        console.log(res.error?.message);
+        setError(res.error);
+        setLoading(false);
+        return;
       }
 
       setLoading(false);
+      redirect("/sign-in");
     },
     [username, password],
   );
 
-  return { loading, signup };
+  return { loading, error, signup };
 }

@@ -8,7 +8,10 @@ import Link from "next/link";
 export default function SignIn() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const { loading, signin } = useSignIn({ username, password });
+  const { loading, error, signin } = useSignIn({
+    username,
+    password,
+  });
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center font-sans bg-background">
@@ -39,7 +42,14 @@ export default function SignIn() {
             Sign Up
           </Link>
         </p>
-        <div className="w-full flex items-center justify-end">
+        <div className="w-full flex items-center justify-between">
+          {error?.message ? (
+            <p className="text-red-600 bg-red-600/30 px-2 py-1 tracking-tight rounded-lg">
+              {error.message}
+            </p>
+          ) : (
+            <p></p>
+          )}
           <Button
             title="Submit"
             disable={

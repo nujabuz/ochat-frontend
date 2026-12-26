@@ -8,7 +8,7 @@ import useSignUp from "../_hooks/useSignUp";
 export default function SignUp() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const { loading, signup } = useSignUp({ username, password });
+  const { loading, error, signup } = useSignUp({ username, password });
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center font-sans bg-background">
@@ -38,7 +38,10 @@ export default function SignUp() {
             Sign In
           </Link>
         </p>
-        <div className="w-full flex items-center justify-end">
+        <div className="w-full flex items-center justify-between">
+          <p className="text-red-600 bg-red-600/30 px-2 py-1 tracking-tight rounded-lg">
+            {error?.message ?? ""}
+          </p>
           <Button
             title="Submit"
             disable={

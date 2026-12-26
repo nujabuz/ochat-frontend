@@ -15,19 +15,30 @@ export default async function SignIn(
     body: JSON.stringify({ username: username, password: password }),
   });
 
-  const res = await fetch(req);
-  const json = (await res.json()) as Response<signin>;
+  try {
+    const res = await fetch(req);
+    const json = (await res.json()) as Response<signin>;
 
-  if (!json.success || !json.data) {
+    if (!json.success || !json.data) {
+      return json;
+    }
+
+    const cookieStorage = await cookies();
+    cookieStorage.set("access_token", json.data.token, {
+      httpOnly: true,
+      sameSite: "lax",
+      path: "/",
+    });
+
     return json;
+  } catch {
+    const error: Response = {
+      success: false,
+      error: {
+        code: 500,
+        message: "internal server error",
+      },
+    };
+    return error;
   }
-
-  const cookieStorage = await cookies();
-  cookieStorage.set("access_token", json.data.token, {
-    httpOnly: true,
-    sameSite: "lax",
-    path: "/",
-  });
-
-  return json;
 }
