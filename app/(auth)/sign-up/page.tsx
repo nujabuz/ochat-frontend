@@ -5,7 +5,7 @@ import Input from "../_components/Input";
 import Link from "next/link";
 import useSignUp from "../_hooks/useSignUp";
 
-export default function SignIn() {
+export default function SignUp() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const { loading, signup } = useSignUp({ username, password });
@@ -30,7 +30,7 @@ export default function SignIn() {
           onChange={(e) => setPassword(e.target.value)}
         />
         <p className="w-full text-start text-secondary text-lg ">
-          Don&apos;t have an account?{" "}
+          Already have an account?{" "}
           <Link
             className="text-primary focus:outline-none focus:underline"
             href="/sign-in"
