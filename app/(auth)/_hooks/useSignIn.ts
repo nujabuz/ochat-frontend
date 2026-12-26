@@ -27,7 +27,7 @@ export default function useSignIn({
       }
 
       setLoading(false);
-      redirect("/");
+      redirect("/myochat");
     },
     [username, password],
   );
