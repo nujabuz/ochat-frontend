@@ -15,8 +15,13 @@ export default function useSignIn({
       e.preventDefault();
 
       setLoading(true);
+
       const res = await SignIn(username, password);
-      console.log(res);
+
+      if (!res.success) {
+        console.log(res.error?.message);
+      }
+
       setLoading(false);
     },
     [username, password],

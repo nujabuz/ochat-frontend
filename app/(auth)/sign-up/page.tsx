@@ -2,13 +2,13 @@
 import { useState } from "react";
 import Button from "../_components/Button";
 import Input from "../_components/Input";
-import useSignIn from "../_hooks/useSignIn";
 import Link from "next/link";
+import useSignUp from "../_hooks/useSignUp";
 
 export default function SignIn() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const { loading, signin } = useSignIn({ username, password });
+  const { loading, signup } = useSignUp({ username, password });
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center font-sans bg-background">
@@ -44,7 +44,7 @@ export default function SignIn() {
             disable={
               username === "" || password === "" || loading ? true : false
             }
-            onClick={signin}
+            onClick={signup}
           />
         </div>
       </main>
